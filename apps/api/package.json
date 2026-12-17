@@ -1,0 +1,23 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "bun --env-file=../../.env x drizzle-kit generate",
+    "db:push": "bun --env-file=../../.env x drizzle-kit push",
+    "db:studio": "bun --env-file=../../.env x drizzle-kit studio"
+  },
+  "dependencies": {
+    "@algo/shared": "workspace:*",
+    "@elysiajs/cors": "latest",
+    "@elysiajs/cron": "latest",
+    "drizzle-orm": "latest",
+    "elysia": "latest",
+    "postgres": "latest"
+  },
+  "devDependencies": {
+    "drizzle-kit": "latest"
+  }
+}

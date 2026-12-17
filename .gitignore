@@ -1,0 +1,9 @@
+node_modules
+dist
+.next
+.env
+.env.*
+!.sample.env
+drizzle
+*.log
+.DS_Store
