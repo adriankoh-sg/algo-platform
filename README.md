@@ -70,19 +70,19 @@ Algo Platform is a Bun-based monorepo for building and operating algorithmic tra
 
 Run these from the repository root:
 
-| Command | Description |
-| --- | --- |
-| `bun run dev` | Start workspace development servers |
-| `bun run dev:api` | Start only the API |
-| `bun run dev:web` | Start only the web app |
-| `bun run db:generate` | Generate Drizzle migrations |
-| `bun run db:push` | Push the Drizzle schema to the database |
-| `bun run db:studio` | Open Drizzle Studio |
-| `bun run typecheck` | Type-check all workspaces |
-| `bun run lint` | Run the repository's Biome checks |
-| `bun run lint:fix` | Apply safe lint fixes |
-| `bun run format` | Format repository files |
-| `bun run check` | Run lint and type-check |
+| Command               | Description                             |
+| --------------------- | --------------------------------------- |
+| `bun run dev`         | Start workspace development servers     |
+| `bun run dev:api`     | Start only the API                      |
+| `bun run dev:web`     | Start only the web app                  |
+| `bun run db:generate` | Generate Drizzle migrations             |
+| `bun run db:push`     | Push the Drizzle schema to the database |
+| `bun run db:studio`   | Open Drizzle Studio                     |
+| `bun run typecheck`   | Type-check all workspaces               |
+| `bun run lint`        | Run the repository's Biome checks       |
+| `bun run lint:fix`    | Apply safe lint fixes                   |
+| `bun run format`      | Format repository files                 |
+| `bun run check`       | Run lint and type-check                 |
 
 ## Environment variables
 
