@@ -5,7 +5,7 @@ const databaseUrl = (
     process: { env: Record<string, string | undefined> };
   }
 ).process.env.DATABASE_URL;
-
+console.log('DATABASE_URL:', databaseUrl);
 if (!databaseUrl) {
   throw new Error('DATABASE_URL is required');
 }
