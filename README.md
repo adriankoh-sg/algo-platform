@@ -1,34 +1,34 @@
-# Algo Platform
+// Algo Platform
 
 Algo Platform is a Bun-based monorepo for building and operating algorithmic trading tools. It contains a Next.js web application, an Elysia API, shared TypeScript types, and local PostgreSQL/TimescaleDB infrastructure.
 
-## Repository layout
+//// Repository layout
 
 ```text
 .
 ├── apps/
-│   ├── api/       # Elysia API and Drizzle database layer
-│   └── web/       # Next.js web application
+│   ├── api/       // Elysia API and Drizzle database layer
+│   └── web/       // Next.js web application
 ├── packages/
-│   └── shared/    # Types shared across applications
+│   └── shared/    // Types shared across applications
 ├── docker-compose.yml
 ├── biome.json
 └── package.json
 ```
 
-### Applications and packages
+////// Applications and packages
 
 - **`apps/api`**: Bun/Elysia API. It exposes health and database-backed candle/trade endpoints and uses Drizzle ORM.
 - **`apps/web`**: Next.js 16 and React 19 web application, served on port 3001.
 - **`packages/shared`**: workspace package for shared domain types, including candles and trade signals.
 - **TimescaleDB/Adminer**: local database and browser-based database UI, managed with Docker Compose.
 
-## Prerequisites
+//// Prerequisites
 
 - [Bun](https://bun.sh/) 1.4 or newer
 - [Docker](https://www.docker.com/) with Docker Compose
 
-## Getting started
+//// Getting started
 
 1. Install workspace dependencies:
 
@@ -66,7 +66,7 @@ Algo Platform is a Bun-based monorepo for building and operating algorithmic tra
 
    The web app runs at `http://localhost:3001` and the API at `http://localhost:3000` by default.
 
-## Common commands
+//// Common commands
 
 Run these from the repository root:
 
@@ -84,7 +84,7 @@ Run these from the repository root:
 | `bun run format`      | Format repository files                 |
 | `bun run check`       | Run lint and type-check                 |
 
-## Environment variables
+//// Environment variables
 
 The sample environment file documents the main variables:
 
@@ -97,7 +97,7 @@ The sample environment file documents the main variables:
 
 When changing ports or credentials, keep `.env`, `docker-compose.yml`, and application configuration consistent.
 
-## API
+//// API
 
 With the API running, available endpoints include:
 
@@ -105,7 +105,7 @@ With the API running, available endpoints include:
 - `GET /candles` - up to 100 database candle records
 - `GET /trades` - up to 100 database trade records
 
-## Development notes
+//// Development notes
 
 - Workspace packages are resolved using Bun workspaces.
 - The shared package is imported as `@algo/shared`.
