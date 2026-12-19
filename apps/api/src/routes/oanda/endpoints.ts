@@ -12,6 +12,19 @@ export class OandaHttpError extends Error {
   }
 }
 
+const BASE_API_V3 = `${API_URL}/v3/accounts`;
+
+export const API_HEADERS = {
+  Authorization: `Bearer ${API_KEY}`,
+  'Accept-Datetime-Format': 'RFC3339', // 'UNIX' or 'RFC3339'
+};
+
 // accounts
-export const ACCOUNTS_LIST_URL = `${API_URL}/v3/accounts`;
-export const ACCOUNTS_DETAILS_URL = `${API_URL}/v3/accounts/${ACCOUNT_ID}`;
+export const ACCOUNTS_LIST_URL = `${BASE_API_V3}`;
+export const ACCOUNTS_DETAILS_URL = `${BASE_API_V3}/${ACCOUNT_ID}`;
+
+// pricing
+export const GET_CANDLES_LATEST = `${BASE_API_V3}/${ACCOUNT_ID}/candles/latest`;
+export const GET_PRICING = `${BASE_API_V3}/${ACCOUNT_ID}/pricing`;
+export const GET_PRICING_STREAM = `${GET_PRICING}/stream`;
+export const GET_INSTRUMENTS_CANDLES = `${BASE_API_V3}/${ACCOUNT_ID}/instruments/:instrument/candles`;
