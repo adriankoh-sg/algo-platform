@@ -1,4 +1,4 @@
-//// Folder Structure
+## Folder Structure
 
 Taken from Elysia recommendation.
 
@@ -6,7 +6,7 @@ Taken from Elysia recommendation.
 <c>![Alt text](./docs/Folder%20Structure%20-%20Best%20practice%20Elysia.png)</c>
 </para>
 
-//// Recomendation By Co-pilot
+## Recomendation By Co-pilot
 
 ```
 apps/api/src/
