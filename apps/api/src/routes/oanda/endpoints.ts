@@ -16,7 +16,7 @@ const BASE_API_V3 = `${API_URL}/v3/accounts`;
 
 export const API_HEADERS = {
   Authorization: `Bearer ${API_KEY}`,
-  'Accept-Datetime-Format': 'RFC3339', // 'UNIX' or 'RFC3339'
+  'Accept-Datetime-Format': 'UNIX', // 'UNIX' or 'RFC3339'
 };
 
 // accounts
