@@ -3,7 +3,7 @@
 import type { App } from '@algo/api/src/index';
 import { treaty } from '@elysiajs/eden';
 
-export const api = treaty<App>('http://localhost:3000');
+export const api = treaty<App>('http://localhost:3011');
 
 // usage
 export const checkHealth = async () => await api.health.get();
