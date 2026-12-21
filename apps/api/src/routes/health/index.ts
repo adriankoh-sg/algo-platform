@@ -1,8 +1,10 @@
 import { hostname } from 'node:os';
-import { Elysia, t } from 'elysia';
+import { Elysia } from 'elysia';
 
 export const healthRoutes = new Elysia({ prefix: '/health' }).get('/', () => {
   const machineName = hostname();
+
+  console.info('...heartbeat...');
 
   return {
     status: 'ok',

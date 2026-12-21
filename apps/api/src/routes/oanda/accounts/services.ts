@@ -1,7 +1,7 @@
 import {
   ACCOUNTS_DETAILS_URL,
   ACCOUNTS_LIST_URL,
-  API_KEY,
+  API_HEADERS,
   API_VALID,
   OandaHttpError,
 } from '@/routes/oanda/endpoints';
@@ -14,10 +14,7 @@ export const accountsServices = {
     }
 
     const response = await fetch(`${ACCOUNTS_LIST_URL}`, {
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-        'Accept-Datetime-Format': 'RFC3339',
-      },
+      headers: API_HEADERS,
     });
 
     if (!response.ok) {
@@ -32,10 +29,7 @@ export const accountsServices = {
     }
 
     const response = await fetch(`${ACCOUNTS_DETAILS_URL}`, {
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-        'Accept-Datetime-Format': 'RFC3339',
-      },
+      headers: API_HEADERS,
     });
 
     if (!response.ok) {

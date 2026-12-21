@@ -1,32 +1,42 @@
-import { Elysia, t } from 'elysia';
+import { Elysia } from 'elysia';
+import { OandaHttpError } from '../endpoints';
+import { pricingServices } from './services';
 
-export const pricingRoutes = new Elysia({ prefix: '/pricing' }).get(
-  // http://localhost:3000/oanda/pricing/101-003-13298798-001
-  '/:accountId',
-  async ({ params, set }) => {
-    const apiUrl = process.env.OANDA_API_URL;
-    const apiKey = process.env.OANDA_API_KEY;
+const MODULE_NAME = 'pricing';
+const SERVER_ERROR_MSG = { error: `Internal server error [${MODULE_NAME}].` };
 
-    if (!apiUrl || !apiKey) {
-      set.status = 500;
-      return { error: 'OANDA_API_URL or OANDA_API_KEY is not configured' };
-    }
+export const pricingRoutes = new Elysia({ prefix: '/pricing' })
+  .get(
+    // http://localhost:3011/broker/pricing/latestCandle
+    '/latestCandle',
+    async ({ set }) => {
+      try {
+        return await pricingServices.candleLatest();
+      } catch (error: unknown) {
+        if (error instanceof OandaHttpError) {
+          set.status = error.status;
+        } else {
+          set.status = 502;
+        }
 
-    const accountId = encodeURIComponent(params.accountId);
-    const response = await fetch(`${apiUrl}/v3/accounts/${accountId}/pricing?instruments=EUR_USD`, {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Accept-Datetime-Format': 'RFC3339',
-      },
-    });
+        return SERVER_ERROR_MSG;
+      }
+    },
+  )
+  .get(
+    // http://localhost:3011/broker/pricing/candle/{instrument}
+    '/candle/:instrument',
+    async ({ params: { instrument }, set }) => {
+      try {
+        return await pricingServices.candle(instrument);
+      } catch (error: unknown) {
+        if (error instanceof OandaHttpError) {
+          set.status = error.status;
+        } else {
+          set.status = 502;
+        }
 
-    const body = await response.json().catch(() => null);
-
-    if (!response.ok) {
-      set.status = response.status;
-      return body ?? { error: 'OANDA candles request failed' };
-    }
-
-    return body;
-  },
-);
+        return SERVER_ERROR_MSG;
+      }
+    },
+  );

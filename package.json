@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "bun --filter '*' dev",
+    "dev": "bun run --parallel --filter '*' dev",
     "dev:api": "bun --filter api dev",
     "dev:web": "bun --filter web dev",
     "db:generate": "bun --filter api db:generate",

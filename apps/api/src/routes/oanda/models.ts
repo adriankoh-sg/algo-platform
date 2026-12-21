@@ -1,6 +1,17 @@
-export type AccountID = string; // “-“-delimited string with format “{siteID}-{divisionID}-{userID}-{accountNumber}”
+/** Primitives Definitions */
+export type DecimalNumber = string; // string representation of a decimal number.
+export type AccountUnits = string; // string representation of a quantity of an Account’s home currency.
 export type Currency = string; // A string containing an ISO 4217 currency
+export type Tag = { type: string; name: string }; // a tag associated with an entity
+export type InstrumentName = string; // A string containing the base currency and quote currency delimited by a “_”.
+export type InstrumentType = 'CURRENCY' | 'CFD' | 'METAL';
 export type DateTime = string; // DateTime	A date and time value using either RFC3339 or UNIX time representation.
+export type AcceptDatetimeFormat = 'UNIX' | 'RFC3339';
+/** Can contain any combination of the characters “M” (midpoint candles) “B” (bid candles) and “A” (ask candles). */
+export type PricingComponent = string;
+
+/** Accounts */
+export type AccountID = string; // “-“-delimited string with format “{siteID}-{divisionID}-{userID}-{accountNumber}”
 /**
  * @FIXED	Once a guaranteed Stop Loss Order has been created it cannot be replaced or cancelled.
  * @REPLACEABLE	An existing guaranteed Stop Loss Order can only be replaced, not cancelled.
@@ -21,12 +32,10 @@ export type GuaranteedStopLossOrderParameters = {
  * @REQUIRED	The Account is required to have guaranteed Stop Loss Orders for all open Trades.
  */
 export type GuaranteedStopLossOrderMode = 'DISABLED' | 'ALLOWED' | 'REQUIRED';
-export type AccountUnits = string; // string representation of a quantity of an Account’s home currency.
-export type DecimalNumber = string; // string representation of a decimal number.
+
 export type TransactionID = string; // String representation of the numerical OANDA-assigned TransactionID
 export type TradeID = string; // The string representation of the OANDA-assigned TradeID.
-export type InstrumentName = string; // A string containing the base currency and quote currency delimited by a “_”.
-export type PriceValue = string; // string representation of a Price for a Bucket.
+
 /**
  * @OPEN	The Trade is currently open
  * @CLOSED	The Trade has been fully closed
@@ -274,4 +283,69 @@ export type Account = {
   positions: Position[];
   // The details of the Orders currently pending in the Account.
   orders: Order[];
+};
+
+/** Pricing Common */
+export type PriceValue = string; // string representation of a Price for a Bucket.
+export type PriceBucket = {
+  //The Price offered by the PriceBucket
+  price: PriceValue;
+  //The amount of liquidity offered by the PriceBucket
+  liquidity: number;
+};
+
+/** Pricing */
+export type CandlestickGranularity =
+  | 'S5'
+  | 'S10'
+  | 'S15'
+  | 'S30'
+  | 'M1'
+  | 'M2'
+  | 'M4'
+  | 'M5'
+  | 'M10'
+  | 'M15'
+  | 'M30'
+  | 'H1'
+  | 'H2'
+  | 'H3'
+  | 'H4'
+  | 'H6'
+  | 'H8'
+  | 'H12'
+  | 'D'
+  | 'W'
+  | 'M';
+
+export type CandlestickData = {
+  //The first (open) price in the time-range represented by the candlestick.
+  o: PriceValue;
+  //The highest price in the time-range represented by the candlestick.
+  h: PriceValue;
+  //The lowest price in the time-range represented by the candlestick.
+  l: PriceValue;
+  //The last (closing) price in the time-range represented by the
+  //candlestick.
+  c: PriceValue;
+};
+
+export type Candlestick = {
+  //The start time of the candlestick
+  time: DateTime;
+  //The candlestick data based on bids. Only provided if bid-based candles
+  //were requested.
+  bid: CandlestickData;
+  //The candlestick data based on asks. Only provided if ask-based candles
+  //were requested.
+  ask: CandlestickData;
+  //The candlestick data based on midpoints. Only provided if midpoint-based
+  //candles were requested.
+  mid: CandlestickData;
+  //The number of prices created during the time-range represented by the
+  //candlestick.
+  volume: number;
+  //A flag indicating if the candlestick is complete. A complete candlestick
+  //is one whose ending time is not in the future.
+  complete: boolean;
 };

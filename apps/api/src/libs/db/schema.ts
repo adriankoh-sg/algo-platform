@@ -20,7 +20,11 @@ export const candles = pgTable(
     close: numeric('close', { precision: 18, scale: 8 }).notNull(),
     volume: integer('volume').notNull(),
   },
-  (table) => [primaryKey({ columns: [table.instrument, table.timeframe, table.timestamp] })],
+  (table) => [
+    primaryKey({
+      columns: [table.instrument, table.timeframe, table.timestamp],
+    }),
+  ],
 );
 
 export const trades = pgTable('trades', {
@@ -33,6 +37,8 @@ export const trades = pgTable('trades', {
   takeProfit: numeric('take_profit', { precision: 18, scale: 8 }),
   status: text('status').notNull().default('OPEN'),
   pnl: numeric('pnl', { precision: 18, scale: 8 }),
-  openedAt: timestamp('opened_at', { withTimezone: true }).defaultNow().notNull(),
+  openedAt: timestamp('opened_at', { withTimezone: true })
+    .defaultNow()
+    .notNull(),
   closedAt: timestamp('closed_at', { withTimezone: true }),
 });
