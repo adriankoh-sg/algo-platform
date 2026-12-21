@@ -1,4 +1,4 @@
-import { Elysia, t } from 'elysia';
+import { Elysia } from 'elysia';
 import { OandaHttpError } from '../endpoints';
 import { pricingServices } from './services';
 
